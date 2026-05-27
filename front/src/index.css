@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.site-container {
+  min-height: 100vh;
+}
+
+main{
+flex: 1;
+}
+
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.product-item {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  margin: 1rem;
+  width: 200px;
+}
+.product-item img {
+  width: 100%;
+  max-width:400px;
+  max-height:auto;
+}
+
+.product-info {
+  padding: 1rem;
+  color: red;
+}
+
+.prodButton{
+  background-color: #007bff;
+  color: white;
+  border: 1px solid #0056b3;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.rating span {
+  color: #00fff2;
+}
+
+.img-large{
+  max-width: 100%;
+}
+
+img-thumbnail{
+  height: 80px;
+}
+
+.small-container{
+  max-width: 600px;
+}
