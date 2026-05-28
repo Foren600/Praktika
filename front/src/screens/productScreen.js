@@ -1,10 +1,9 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useReducer, useContext } from 'react';
 import axios from 'axios';
 import { Row, Col, ListGroup } from 'react-bootstrap';
 import Rating from '../components/rating';
 import { store } from '../store';
-import { useNavigate } from 'react-router-dom';
 
 const reducer = (state, action) => {
     switch (action.type) {
@@ -43,7 +42,7 @@ function ProductScreen() {
     }, [slug]);
 
     const { state: ctxState, dispatch: ctxDispatch } = useContext(store);
-    const {cart} =ctxState;
+    const { cart } = ctxState;
     const addToCartHandler = () => {
         const existItem = cart.cartItems.find((x) => x._id === product._id);
         const quantity = existItem ? existItem.quantity + 1 : 1;
@@ -54,8 +53,19 @@ function ProductScreen() {
         ctxDispatch({ type: 'CART_ADD_ITEM', payload: { ...product, quantity } });
 
         navigate('/cart');
+    };
 
-    }
+    const deleteProductHandler = async () => {
+        if (!window.confirm('Delete this product?')) {
+            return;
+        }
+        try {
+            await axios.delete(`http://localhost:5000/api/products/id/${product._id}`);
+            navigate('/');
+        } catch (err) {
+            window.alert(err.response?.data?.message || err.message);
+        }
+    };
     return loading? (
         <div>Loading...</div>
     ) : error ? (
@@ -81,7 +91,13 @@ function ProductScreen() {
                             <h3>${product.price.toFixed(2)}</h3>
                         </ListGroup.Item>
                         <ListGroup.Item>
-                            <button  onClick={addToCartHandler} className="prodButton">Add to Cart</button>
+                            <button onClick={addToCartHandler} className="prodButton me-2">Add to Cart</button>
+                            <Link to={`/products/${product._id}/edit`} className="btn btn-secondary me-2">
+                                Edit Product
+                            </Link>
+                            <button onClick={deleteProductHandler} className="btn btn-danger">
+                                Delete Product
+                            </button>
                         </ListGroup.Item>
                     </ListGroup>
                 </Col>

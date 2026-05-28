@@ -61,3 +61,7 @@ img-thumbnail{
 .small-container{
   max-width: 600px;
 }
+
+.text-bold{
+  font-weight: bold;
+}

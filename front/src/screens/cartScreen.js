@@ -15,8 +15,8 @@ export default function CartScreen() {
                 <Row>
                     <Col md={8}>
                         <ListGroup>
-                            {cartItems.map((item) => (
-                                <ListGroup.Item key={item._id}>
+                            {cartItems.map((item, index) => (
+                                <ListGroup.Item key={item._id || item.slug || index}>
                                     <Row className="align-items-center">
                                         <Col md={6}>{item.name}</Col>
                                         <Col md={3}>

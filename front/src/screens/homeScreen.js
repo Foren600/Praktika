@@ -1,6 +1,7 @@
 
 //import data from '../data';
 import { useEffect, useReducer } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Row, Col } from 'react-bootstrap';
 import Product from '../components/product';
@@ -40,7 +41,12 @@ function HomeScreen() {
     }, []);
     return (
       <div>
-        <h1>Welcome to the App</h1>
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <h1>Welcome to the App</h1>
+          <Link to="/products/new" className="btn btn-primary">
+            Add New Product
+          </Link>
+        </div>
         <div className="product-list">
           {loading ? (
             <div>Loading...</div>

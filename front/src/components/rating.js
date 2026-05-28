@@ -1,5 +1,5 @@
 function Rating(props) {
-  const { rating, numReviews } = props;
+  const { rating, numReviews, captions  } = props;
     return (
         <><div className="rating">
             <span>
@@ -25,11 +25,14 @@ function Rating(props) {
             </span>
             
             <span>
-                {numReviews} reviews
-            </span>
-            
-            </>
-                
+            {captions ? (
+                <span>{captions[rating]}</span>
+            ) : (
+                <span>{numReviews} reviews</span>
+            )}
+        </span>
+       
+        </>
     );
 }
 

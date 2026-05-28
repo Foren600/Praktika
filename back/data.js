@@ -23,7 +23,7 @@ const data = {
 
             name: "monitorius",
             slug: "qwe",
-            category: "screen",
+            category: "tech",
             image: "/images/1.jpg",
             price: 123,
             countInStock: 10,
@@ -38,7 +38,7 @@ const data = {
 
             name: "orkaite",
             slug: "uio",
-            category: "virtuve",
+            category: "kitchen",
             image: "/images/2.jpg",
             price: 123,
             countInStock: 10,
@@ -53,7 +53,7 @@ const data = {
 
             name: "chalnykas",
             slug: "ytr",
-            category: "arbata",
+            category: "kitchen",
             image: "/images/3.jpg",
             price: 123,
             countInStock: 10,
